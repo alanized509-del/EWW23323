@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISCORD NUKE TOOL v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen" class="screen active">
+  <div class="auth-box">
+    <div class="terminal-header">
+      <pre class="skull-ascii">
+ ██████╗ ██╗███████╗ ██████╗ ██████╗ ██████╗ ██████╗
+ ██╔══██╗██║██╔════╝██╔════╝██╔═══██╗██╔══██╗██╔══██╗
+ ██║  ██║██║███████╗██║     ██║   ██║██████╔╝██║  ██║
+ ██║  ██║██║╚════██║██║     ██║   ██║██╔══██╗██║  ██║
+ ██████╔╝██║███████║╚██████╗╚██████╔╝██║  ██║██████╔╝
+ ╚═════╝ ╚═╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═════╝</pre>
+      <div class="title-main">NUKE TOOL</div>
+      <div class="title-sub">DISCORD SERVER DESTROYER v3.0</div>
+    </div>
+    <div class="terminal-line">> SYSTEM AUTHENTICATION REQUIRED</div>
+    <div class="input-group">
+      <span class="input-label">// ACCESS CODE</span>
+      <input type="password" id="auth-pass" class="terminal-input" placeholder="••••••••" maxlength="20" autocomplete="off">
+    </div>
+    <button class="btn-auth" onclick="checkAuth()">[ AUTHENTICATE ]</button>
+    <div class="error-msg" id="auth-error"></div>
+  </div>
+</div>
+
+<!-- TOKEN SCREEN -->
+<div id="token-screen" class="screen">
+  <div class="auth-box">
+    <div class="terminal-header">
+      <div class="title-main">BOT CONFIG</div>
+      <div class="title-sub">ENTER CREDENTIALS</div>
+    </div>
+    <div class="terminal-line">> CONNECTION PARAMETERS REQUIRED</div>
+    <div class="input-group">
+      <span class="input-label">// BOT TOKEN</span>
+      <input type="password" id="bot-token" class="terminal-input" placeholder="MTxxxxxxxx.Gxxxxx.xxxxxxxx" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <span class="input-label">// SERVER (GUILD) ID</span>
+      <input type="text" id="guild-id" class="terminal-input" placeholder="1234567890123456789" autocomplete="off">
+    </div>
+    <button class="btn-auth" onclick="initBot()">[ CONNECT TO SERVER ]</button>
+    <div class="error-msg" id="token-error"></div>
+  </div>
+</div>
+
+<!-- CONFIRM SCREEN -->
+<div id="confirm-screen" class="screen">
+  <div class="confirm-box">
+    <div class="terminal-line" style="margin-bottom:20px;text-align:center;letter-spacing:3px;">> VERIFY TARGET <</div>
+    <div class="bot-info">
+      <div class="bot-avatar" id="bot-avatar">🤖</div>
+      <div>
+        <div class="info-label">BOT NAME</div>
+        <div class="info-value" id="conf-bot-name">-</div>
+        <div class="info-label" style="margin-top:10px;">BOT ID</div>
+        <div class="info-value" id="conf-bot-id" style="font-size:11px;">-</div>
+      </div>
+    </div>
+    <div style="margin-bottom:20px;">
+      <div class="info-label">SERVER NAME</div>
+      <div class="info-value" id="conf-server-name" style="font-size:18px;color:var(--yellow);">-</div>
+      <div class="info-label" style="margin-top:10px;">SERVER ID</div>
+      <div class="info-value" id="conf-server-id" style="font-size:11px;">-</div>
+      <div class="info-label" style="margin-top:10px;">MEMBERS</div>
+      <div class="info-value" id="conf-members">-</div>
+    </div>
+    <div class="confirm-question">⚠ هل هذا البوت والسيرفر صحيح؟</div>
+    <button class="btn-confirm" onclick="confirmTarget()">[ ✓ تأكيد - دخول الأداة ]</button>
+    <button class="btn-cancel" onclick="goBack()">[ ✗ رجوع ]</button>
+  </div>
+</div>
+
+<!-- MAIN TOOL SCREEN -->
+<div id="tool-screen" class="screen">
+  <div class="tool-header">
+    <div class="tool-title">◈ DISCORD NUKE TOOL</div>
+    <div class="server-badge"><div class="dot"></div><span id="header-server">-</span></div>
+    <div style="font-size:11px;color:var(--dim);">BOT: <span id="header-bot" style="color:var(--green2);">-</span></div>
+  </div>
+
+  <div class="tool-body">
+    <div class="actions-panel">
+
+      <!-- QUICK ACTIONS -->
+      <div class="section-header">// QUICK ACTIONS</div>
+      <div class="actions-grid">
+        <button class="action-btn danger" onclick="api('/api/channels/delete-all','حذف كل الروم')"><span class="icon">🗑️</span>حذف كل الروم</button>
+        <button class="action-btn danger" onclick="api('/api/roles/delete-all','حذف كل الرتب')"><span class="icon">🎭</span>حذف كل الرتب</button>
+        <button class="action-btn danger" onclick="api('/api/channels/delete-categories','حذف الكاتيجوري')"><span class="icon">📁</span>حذف الكاتيجوري</button>
+        <button class="action-btn danger" onclick="api('/api/members/ban-all','باند كل الأعضاء')"><span class="icon">🔨</span>باند كل الأعضاء</button>
+        <button class="action-btn warning" onclick="api('/api/members/kick-all','كيك كل الأعضاء')"><span class="icon">👟</span>كيك كل الأعضاء</button>
+        <button class="action-btn warning" onclick="showModal('rename-modal')"><span class="icon">✏️</span>تغيير اسم السيرفر</button>
+        <button class="action-btn" onclick="api('/api/emojis/delete-all','حذف الإيموجي')"><span class="icon">😵</span>حذف الإيموجي</button>
+        <button class="action-btn" onclick="api('/api/webhooks/delete-all','حذف الويبهوك')"><span class="icon">🔗</span>حذف الويبهوك</button>
+        <button class="action-btn" style="border-color:var(--yellow);color:var(--yellow);" onclick="showModal('zghab-modal')"><span class="icon">💥</span>زغب السيرفرات</button>
+        <button class="action-btn" onclick="api('/api/lock/server','تعليق السيرفر')"><span class="icon">🔒</span>تعليق السيرفر</button>
+        <button class="action-btn nuke" onclick="showModal('nuke-modal')">☢ FULL NUKE ☢</button>
+      </div>
+
+      <!-- SPAM CHANNELS -->
+      <div class="section-header">// إنشاء سبام روم</div>
+      <div class="spam-form">
+        <div class="form-row">
+          <div class="form-field"><label>اسم الروم</label><input type="text" id="spam-ch-name" value="nuked"></div>
+          <div class="form-field"><label>العدد</label><input type="number" id="spam-ch-count" value="50" min="1" max="500"></div>
+        </div>
+        <div class="form-row single">
+          <div class="form-field">
+            <label>نوع الروم</label>
+            <select id="spam-ch-type"><option value="0">Text Channel</option><option value="2">Voice Channel</option></select>
+          </div>
+        </div>
+        <button class="btn-execute" onclick="spamChannels()">[⚡] إنشاء سبام روم</button>
+      </div>
+
+      <!-- SPAM MESSAGES -->
+      <div class="section-header">// سبام رسائل</div>
+      <div class="spam-form">
+        <div class="form-row">
+          <div class="form-field"><label>الرسالة</label><input type="text" id="spam-msg-text" value="@everyone NUKED 💀"></div>
+          <div class="form-field"><label>العدد</label><input type="number" id="spam-msg-count" value="100" min="1" max="1000"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label>الروم (ID - اختياري)</label><input type="text" id="spam-msg-channel" placeholder="auto = all channels"></div>
+          <div class="form-field"><label>التأخير (ms)</label><input type="number" id="spam-delay" value="0" min="0"></div>
+        </div>
+        <button class="btn-execute" onclick="spamMessages()">[⚡] ارسل السبام</button>
+      </div>
+
+      <!-- SPAM ROLES -->
+      <div class="section-header">// سبام رتب</div>
+      <div class="spam-form">
+        <div class="form-row">
+          <div class="form-field"><label>اسم الرتبة</label><input type="text" id="spam-role-name" value="💀 NUKED 💀"></div>
+          <div class="form-field"><label>العدد</label><input type="number" id="spam-role-count" value="50" min="1" max="250"></div>
+        </div>
+        <button class="btn-execute" onclick="spamRoles()">[⚡] إنشاء سبام رتب</button>
+      </div>
+
+    </div>
+
+    <!-- LOG PANEL -->
+    <div class="log-panel">
+      <div class="log-header">
+        <span>// TERMINAL LOG</span>
+        <button class="log-clear" onclick="clearLog()">CLEAR</button>
+      </div>
+      <div class="log-body" id="log-body">
+        <div class="log-entry info"><span class="ts">[SYSTEM]</span><span class="msg"> READY</span></div>
+      </div>
+      <div class="progress-container">
+        <div class="progress-label"><span id="progress-label">IDLE</span><span id="progress-pct">—</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="threads-status">
+        <span>THREADS:</span>
+        <span id="thread-dots">
+          <span class="thread-dot" id="t1"></span><span class="thread-dot" id="t2"></span>
+          <span class="thread-dot" id="t3"></span><span class="thread-dot" id="t4"></span>
+          <span class="thread-dot" id="t5"></span><span class="thread-dot" id="t6"></span>
+          <span class="thread-dot" id="t7"></span><span class="thread-dot" id="t8"></span>
+        </span>
+        <span id="threads-active" style="color:var(--green2);">0/8</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="nuke-modal">
+  <div class="modal-box danger-modal">
+    <div class="modal-title">☢ FULL SERVER NUKE</div>
+    <div class="nuke-warning">تحذير: هذا سيدمر السيرفر بالكامل. لا تراجع.</div>
+    <ul class="nuke-checklist">
+      <li>حذف جميع الروم والكاتيجوري</li>
+      <li>حذف جميع الرتب</li>
+      <li>حذف جميع الإيموجي</li>
+      <li>إنشاء 50 روم سبام</li>
+      <li>إرسال 100 رسالة في كل روم</li>
+      <li>تغيير اسم السيرفر</li>
+      <li>باند جميع الأعضاء</li>
+    </ul>
+    <div class="form-field" style="margin-bottom:12px;">
+      <label>رسالة النوك</label>
+      <input type="text" id="nuke-msg" class="terminal-input" value="@everyone 💀 THIS SERVER HAS BEEN NUKED 💀" style="width:100%">
+    </div>
+    <div class="modal-btns">
+      <button class="btn-execute red" onclick="executeNuke()">[ ☢ EXECUTE NUKE ]</button>
+      <button class="btn-cancel" onclick="hideModal('nuke-modal')">[ ABORT ]</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="zghab-modal">
+  <div class="modal-box">
+    <div class="modal-title">💥 زغب السيرفرات</div>
+    <div class="form-field" style="margin-bottom:10px;"><label>اسم الروم</label><input type="text" id="zghab-room" class="terminal-input" value="💀nuked💀" style="width:100%"></div>
+    <div class="form-field" style="margin-bottom:10px;"><label>عدد الروم</label><input type="number" id="zghab-rooms-count" class="terminal-input" value="30" min="1" max="200" style="width:100%"></div>
+    <div class="form-field" style="margin-bottom:10px;"><label>الرسالة</label><input type="text" id="zghab-msg" class="terminal-input" value="@everyone NUKED 💀" style="width:100%"></div>
+    <div class="form-field" style="margin-bottom:12px;"><label>عدد الرسائل لكل روم</label><input type="number" id="zghab-msg-count" class="terminal-input" value="50" min="1" max="500" style="width:100%"></div>
+    <div class="modal-btns">
+      <button class="btn-execute" onclick="executeZghab()">[ 💥 زغب الحين ]</button>
+      <button class="btn-cancel" onclick="hideModal('zghab-modal')">[ إلغاء ]</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="rename-modal">
+  <div class="modal-box">
+    <div class="modal-title">✏ تغيير اسم السيرفر</div>
+    <div class="form-field" style="margin-bottom:15px;"><label>الاسم الجديد</label><input type="text" id="new-server-name" class="terminal-input" value="💀 NUKED 💀" style="width:100%"></div>
+    <div class="modal-btns">
+      <button class="btn-execute" onclick="executeRename()">[ تغيير ]</button>
+      <button class="btn-cancel" onclick="hideModal('rename-modal')">[ إلغاء ]</button>
+    </div>
+  </div>
+</div>
+
+<div class="loading-overlay" id="loading">
+  <div class="loading-text" id="loading-text">PROCESSING...</div>
+  <div class="loading-bar"></div>
+</div>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: discord-nuke-tool
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 4 --bind 0.0.0.0:$PORT --timeout 300
+    envVars:
+      - key: ACCESS_CODE
+        value: 501
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.0
